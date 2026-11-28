@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:umc_movie;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE # 테스트가 돌 때만 메모리에 만들어졌다 사라지는 DB. MySQL처럼 동작하게 함
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop # 테스트마다 엔티티를 보고 테이블을 새로 만들어서 매핑도 같이 검증
+    open-in-view: false
+
+jwt:
+  secret: test-secret-for-context-loading-only # 32바이트 이상. 없으면 JwtUtil이 값을 못 찾아 서버가 안 뜸
+  access-expiration: 3600
