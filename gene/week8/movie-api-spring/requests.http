@@ -1,0 +1,46 @@
+### 회원가입
+POST http://localhost:8080/v7/members
+Content-Type: application/json
+
+{"email": "movie@umc.com", "password": "password123", "nickname": "영화광"}
+
+### 로그인 → accessToken 저장
+POST http://localhost:8080/v7/auth/login
+Content-Type: application/json
+
+{"email": "movie@umc.com", "password": "password123"}
+
+> {% client.global.set("token", response.body.result.accessToken); %}
+
+### 내 정보 조회
+GET http://localhost:8080/v7/members/me
+Authorization: Bearer {{token}}
+
+### 내 정보 수정
+PATCH http://localhost:8080/v7/members/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nickname": "영화덕후"}
+
+### 평점 등록
+POST http://localhost:8080/v7/ratings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"movieId": 550, "score": 5, "comment": "최고"}
+
+### 평점 수정
+PATCH http://localhost:8080/v7/ratings/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"score": 3, "comment": "다시 보니 보통"}
+
+### 내 평점 목록 (보조 API)
+GET http://localhost:8080/v7/members/me/ratings
+Authorization: Bearer {{token}}
+
+### 평점 삭제 (200 + result: null)
+DELETE http://localhost:8080/v7/ratings/1
+Authorization: Bearer {{token}}
