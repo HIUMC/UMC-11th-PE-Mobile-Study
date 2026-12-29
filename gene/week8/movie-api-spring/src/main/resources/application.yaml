@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: movie-api-spring
+  datasource:
+    url: jdbc:h2:mem:moviedb
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    open-in-view: false
+
+jwt:
+  secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않습니다
+  access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초)

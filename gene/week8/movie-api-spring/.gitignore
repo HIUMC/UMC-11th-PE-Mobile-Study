@@ -1,0 +1,8 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+.DS_Store
+# JWT_SECRET 등 비밀값은 절대 커밋하지 않습니다
+.env
